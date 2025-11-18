@@ -1,0 +1,343 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'Frutiger-Regular';
+    src: url('./assets/fonts/Frutiger.ttf') format('ttf'),
+    url('./assets/fonts/Frutiger.ttf') format('ttf');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Frutiger-Bold';
+    src: url('./assets/fonts/Frutiger_bold.ttf') format('ttf'),
+    url('./assets/fonts/Frutiger_bold.ttf') format('ttf');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Frutiger-Next-Regular';
+    src: url('./assets/fonts/FrutigerNextLT-Regular.ttf') format('ttf'),
+    url('./assets/fonts/FrutigerNextLT-Regular.ttf') format('ttf');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Frutiger-Next-Medium';
+    src: url('./assets/fonts/FrutigerNextLT-Medium.ttf') format('ttf'),
+    url('./assets/fonts/FrutigerNextLT-Medium.ttf') format('ttf');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Frutiger-Next-Bold';
+    src: url('./assets/fonts/FrutigerNextLT-Bold.ttf') format('ttf'),
+    url('./assets/fonts/FrutigerNextLT-Bold.ttf') format('ttf');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Global Styles */
+* {
+    box-sizing: border-box;
+}
+
+/* Hide scrollbar for webkit browsers */
+.scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Frutiger-Next-Regular', sans-serif;
+    line-height: 1.6;
+    color: #374151;
+    background-color: #ffffff;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.dark body {
+    color: #f3f4f6;
+    background-color: #111827;
+}
+
+/* Dark mode text color adjustments */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: #f9fafb;
+}
+
+.dark p {
+    color: #d1d5db;
+}
+
+/* Dark mode card and section backgrounds */
+.dark .bg-white {
+    background-color: #1f2937;
+}
+
+.dark .border-gray-200 {
+    border-color: #374151;
+}
+
+.dark .text-gray-500 {
+    color: #9ca3af;
+}
+
+.dark .text-gray-600 {
+    color: #d1d5db;
+}
+
+.dark .text-gray-700 {
+    color: #e5e7eb;
+}
+
+.dark .text-gray-800 {
+    color: #f3f4f6;
+}
+
+.dark .text-gray-900 {
+    color: #f9fafb;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-track {
+    background: #374151;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #6b7280;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* Focus Styles */
+*:focus {
+    outline: 2px solid #2563EB; /* blue-600 */
+    outline-offset: 2px;
+}
+
+/* Button Hover Effects */
+.btn-hover {
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-hover:hover {
+    transform: translateY(-1px);
+    box-shadow: none;
+}
+
+/* Card Hover Effects */
+.card-hover {
+    transition: all 0.3s ease-in-out;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.dark .card-hover:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(135deg, #ec4899, #22c55e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Loading Animation */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Slide In Animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Mobile Navbar Optimizations */
+@media (max-width: 1023px) {
+    /* Ensure navbar doesn't take too much vertical space */
+    nav {
+        min-height: auto;
+    }
+    
+    /* Compact mobile layout */
+    .mobile-nav-compact {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+    }
+    
+    /* Floating buttons styling */
+    .floating-buttons {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    /* Profile dropdown positioning for mobile */
+    .profile-dropdown-mobile {
+        position: relative;
+    }
+    
+    .profile-dropdown-mobile .dropdown-menu {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        margin-top: 0.5rem;
+        z-index: 50;
+        min-width: 12rem;
+        max-width: calc(100vw - 2rem);
+    }
+}
+
+/* Responsive Typography */
+@media (max-width: 640px) {
+    h1 {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+        line-height: 2rem;
+    }
+    
+    h3 {
+        font-size: 1.25rem;
+        line-height: 1.75rem;
+    }
+    
+    /* Mobile-specific navbar height */
+    .mobile-navbar {
+        height: 4rem;
+    }
+    
+    /* Ensure content doesn't get hidden behind navbar */
+    .mobile-content-padding {
+        padding-top: 5rem;
+    }
+}
+
+/* Custom Form Styles */
+.form-input {
+    transition: all 0.2s ease-in-out;
+}
+
+.form-input:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Toast Animation */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast-slide-in {
+    animation: slideInRight 0.3s ease-out;
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+    /* Reduce padding for mobile */
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    /* Compact button sizing */
+    .mobile-button {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+    }
+    
+    /* Ensure dropdowns don't overflow */
+    .mobile-dropdown {
+        max-width: calc(100vw - 2rem);
+        right: 0;
+        left: auto;
+    }
+}
